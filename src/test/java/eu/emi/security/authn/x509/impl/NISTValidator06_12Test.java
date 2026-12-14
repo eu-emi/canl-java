@@ -9,7 +9,7 @@ import org.junit.Test;
 /**
  * @see http://csrc.nist.gov/groups/ST/crypto_apps_infra/pki/pkitesting.html
  * This file includes tests from seciton 4.6 to 4.12 
- * Sections 8-12 are not yet implemented, and anyway most of them is not applicable as
+ * Coverage of sections 8-12 is partial, as
  * the library doesn't support non-default policy requirements.
  * @author K. Benedyczak
  */
@@ -191,7 +191,21 @@ public class NISTValidator06_12Test extends NISTValidatorTestBase
 		nistTest(1, TRUST_ANCHOR_ROOT_CERTIFICATE, 
 		                new String[] { "InvalidkeyUsageNotCriticalcRLSignFalseTest5EE", "keyUsageNotCriticalcRLSignFalseCACert"}, 
 		                new String[] { "keyUsageNotCriticalcRLSignFalseCACRL", TRUST_ANCHOR_ROOT_CRL }, null);
-	}	
+	}
 
-	
+	@Test
+	public void validatesChainWithTwoCertificatePolicies() throws Exception
+	{
+		nistTest(0, TRUST_ANCHOR_ROOT_CERTIFICATE,
+				new String[] { "AllCertificatesSamePoliciesTest10EE", "PoliciesP12CACert" },
+				new String[] { "PoliciesP12CACRL", TRUST_ANCHOR_ROOT_CRL }, null);
+	}
+
+	@Test
+	public void validatesChainWithPolicyMapping() throws Exception
+	{
+		nistTest(0, TRUST_ANCHOR_ROOT_CERTIFICATE,
+				new String[] { "ValidPolicyMappingTest1EE", "Mapping1to2CACert" },
+				new String[] { "Mapping1to2CACRL", TRUST_ANCHOR_ROOT_CRL }, null);
+	}
 }
